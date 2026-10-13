@@ -1,0 +1,35 @@
+// Se o propósito do contato mudar, revise o texto e incremente a versão.
+export const consentContent = {
+  version: 'contact-v1',
+  label: 'Aceito receber contato por e-mail ou telefone sobre mentorias, futuras turmas e conteúdos de day trade.',
+  link: 'Entenda como seus dados serão usados',
+  title: 'Seu contato tem um propósito',
+  description: 'Nome, telefone e e-mail serão usados para entrar em contato com você sobre mentorias, futuras turmas e conteúdos de day trade. O e-mail será a referência para organizar seu interesse. A origem do link e a data do cadastro também acompanham o envio.',
+  handling: 'Com o envio real ativado, o serviço de formulários receberá os dados e encaminhará a solicitação ao responsável pela página, que poderá organizar os contatos manualmente em uma planilha. Você poderá pedir para não receber novos contatos ao responder uma mensagem.',
+  demo: 'Em demonstração, seus dados ficam apenas nesta página enquanto ela estiver aberta: não são enviados nem salvos.',
+} as const
+
+export const formContent = {
+  eyebrow: 'VAMOS CONTINUAR?',
+  title: 'Entre na lista de interesse.',
+  description: 'Um primeiro contato para o que vem a seguir.',
+  required: 'Todos os campos são obrigatórios.',
+  name: { label: 'Seu nome', placeholder: 'Como posso te chamar?', hint: 'Somente letras e espaços.' },
+  phone: { label: 'Telefone com DDD', placeholder: '11 99999 9999', hint: 'Digite os números ou cole com DDD. O +55 é opcional.' },
+  email: { label: 'E-mail', placeholder: 'voce@exemplo.com', hint: 'Use o e-mail pelo qual quer receber meu contato.' },
+  submit: 'Quero receber novidades',
+  submitting: 'Enviando seu interesse…',
+  retry: 'Tentar novamente',
+  privacy: 'Seus dados serão usados para essa conversa.',
+  demoTitle: 'Modo de demonstração',
+  demoDescription: 'Você pode testar o formulário. Nenhum dado será enviado.',
+  demoSubmit: 'Testar meu cadastro',
+  demoSuccessTitle: 'Teste concluído!',
+  demoSuccessDescription: 'O formulário funcionou em demonstração. Nenhum cadastro foi enviado e nenhum e-mail foi disparado.',
+  confirmedTitle: 'Interesse enviado!',
+  confirmedDescription: 'O serviço de formulários confirmou o recebimento dos seus dados. Agora é só aguardar o contato sobre as próximas novidades.',
+  reset: 'Testar novamente',
+  successNote: 'Obrigado por continuar essa conversa.',
+  validationSummary: 'Confira os campos indicados para continuar.',
+  configurationError: 'O envio está indisponível: o endereço do formulário precisa ser corrigido pelo responsável pela página. Seus dados não foram enviados.',
+} as const
