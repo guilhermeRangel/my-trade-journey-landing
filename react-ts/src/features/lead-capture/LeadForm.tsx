@@ -3,9 +3,11 @@ import type { FormEvent } from 'react'
 import { captureAttribution } from '../../lib/attribution.ts'
 import { trackEvent } from '../../lib/metrics.ts'
 import { consentContent, formContent as copy } from './content.ts'
+import { LEAD_FIELD_LIMITS } from './constraints.ts'
 import { createLeadPayload, submitLead } from './service.ts'
 import type { LeadField, LeadFormErrors, LeadFormValues, SubmissionConfiguration } from './types.ts'
 import { leadFields, sanitizeName, sanitizePhone, validateField, validateLead } from './validation.ts'
+import './lead-capture.css'
 
 interface LeadFormProps {
   configuration: SubmissionConfiguration
@@ -117,7 +119,7 @@ export function LeadForm({ configuration, onShowConsent }: LeadFormProps) {
           <legend className="sr-only">Dados para contato e consentimento</legend>
           <div className="field">
             <label htmlFor="lead-name">{copy.name.label}</label>
-            <input id="lead-name" name="name" type="text" autoComplete="name" required maxLength={80}
+            <input id="lead-name" name="name" type="text" autoComplete="name" required maxLength={LEAD_FIELD_LIMITS.nameMaxLength}
               value={values.name} placeholder={copy.name.placeholder}
               onChange={(event) => updateField('name', sanitizeName(event.target.value))}
               onBlur={() => handleBlur('name')} aria-invalid={Boolean(errors.name)}
@@ -128,7 +130,7 @@ export function LeadForm({ configuration, onShowConsent }: LeadFormProps) {
 
           <div className="field">
             <label htmlFor="lead-phone">{copy.phone.label}</label>
-            <input id="lead-phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel" required maxLength={40}
+            <input id="lead-phone" name="phone" type="tel" inputMode="numeric" autoComplete="tel" required maxLength={LEAD_FIELD_LIMITS.phoneInputMaxLength}
               value={values.phone} placeholder={copy.phone.placeholder}
               onChange={(event) => updateField('phone', sanitizePhone(event.target.value))}
               onBlur={() => handleBlur('phone')} aria-invalid={Boolean(errors.phone)}
@@ -140,7 +142,7 @@ export function LeadForm({ configuration, onShowConsent }: LeadFormProps) {
           <div className="field">
             <label htmlFor="lead-email">{copy.email.label}</label>
             <input id="lead-email" name="email" type="email" inputMode="email" autoComplete="email" required
-              autoCapitalize="none" spellCheck={false} maxLength={254}
+              autoCapitalize="none" spellCheck={false} maxLength={LEAD_FIELD_LIMITS.emailMaxLength}
               value={values.email} placeholder={copy.email.placeholder}
               onChange={(event) => updateField('email', event.target.value)}
               onBlur={() => handleBlur('email')} aria-invalid={Boolean(errors.email)}

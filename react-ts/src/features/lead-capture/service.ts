@@ -3,6 +3,10 @@ import { consentContent } from './content.ts'
 import type { LeadFormValues, LeadPayload, SubmissionConfiguration, SubmissionResult } from './types.ts'
 import { normalizePhone, validateLead } from './validation.ts'
 
+const DEMO_SUBMISSION_DELAY_MS = 650
+const SUBMISSION_TIMEOUT_MS = 15_000
+const HTTP_TOO_MANY_REQUESTS = 429
+
 export function getSubmissionConfiguration(endpoint?: string): SubmissionConfiguration {
   if (!endpoint?.trim()) return { mode: 'demo' }
   try {
@@ -36,12 +40,12 @@ export async function submitLead(payload: LeadPayload, configuration: Submission
   if (configuration.mode === 'invalid') throw new Error('O envio está indisponível. Tente mais tarde.')
   if (configuration.mode === 'demo') {
     // Simula apenas a espera da interface. Não chama fetch nem armazena dados.
-    await new Promise<void>((resolve) => setTimeout(resolve, 650))
+    await new Promise<void>((resolve) => setTimeout(resolve, DEMO_SUBMISSION_DELAY_MS))
     return { status: 'demo' }
   }
 
   const controller = new AbortController()
-  const timeout = setTimeout(() => controller.abort(), 15_000)
+  const timeout = setTimeout(() => controller.abort(), SUBMISSION_TIMEOUT_MS)
   let response: Response
   try {
     response = await fetch(configuration.endpoint, {
@@ -62,7 +66,7 @@ export async function submitLead(payload: LeadPayload, configuration: Submission
   }
 
   if (!response.ok) {
-    throw new Error(response.status === 429
+    throw new Error(response.status === HTTP_TOO_MANY_REQUESTS
       ? 'Muitas tentativas em pouco tempo. Aguarde um momento e tente novamente.'
       : 'O serviço não confirmou o recebimento. Tente novamente em instantes; seus dados continuam aqui.')
   }

@@ -1,0 +1,84 @@
+.topic-collection {
+  /* Cores e geometria das ilustrações pertencem apenas a esta coleção. */
+  --topic-art-height: 152px;
+  --topic-illustration-height: 118px;
+  --topic-art-grid-size: 18px;
+  --topic-grid-line: #88888806;
+  --topic-market-surface: #1a1d23;
+  --topic-market-border: #333238;
+  --topic-risk-surface: #22211d;
+  --topic-risk-border: #38372f;
+  --topic-routine-surface: #1e2324;
+  --topic-routine-border: #343b3c;
+  --illustration-guide: #a4a8b525;
+  --illustration-candle: #aab8d0;
+  --illustration-risk-ring: #786647;
+  --illustration-risk-ring-inner: #494230;
+  --illustration-risk-arc: #dbb374;
+  --illustration-risk-pointer: #ebc383;
+  --illustration-paper-back: #303a3b;
+  --illustration-paper-border: #576565;
+  --illustration-paper-front: #20282a;
+  --illustration-paper-outline: #829a9c;
+  --illustration-paper-line: #879fa1;
+  --illustration-paper-check: #cfdbda;
+
+  grid-area: topics;
+  margin-top: var(--space-10);
+}
+.topic-collection .eyebrow { font-size: var(--text-xs); }
+.topic-collection h2 { margin-top: var(--space-2); font-size: var(--text-base); font-weight: var(--font-weight-medium); letter-spacing: var(--letter-spacing-heading); }
+.topic-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-3); margin-top: var(--space-5); }
+.topic-card { min-width: 0; }
+.topic-art {
+  height: var(--topic-art-height);
+  position: relative;
+  overflow: hidden;
+  border: var(--border-width) solid var(--topic-market-border);
+  border-radius: var(--radius-control);
+  background-color: var(--topic-market-surface);
+  background-image: linear-gradient(var(--topic-grid-line) var(--border-width), transparent var(--border-width)), linear-gradient(90deg, var(--topic-grid-line) var(--border-width), transparent var(--border-width));
+  background-size: var(--topic-art-grid-size) var(--topic-art-grid-size);
+}
+.topic-risk .topic-art { background-color: var(--topic-risk-surface); border-color: var(--topic-risk-border); }
+.topic-routine .topic-art { background-color: var(--topic-routine-surface); border-color: var(--topic-routine-border); }
+.art-number { position: absolute; top: var(--space-2-5); left: var(--space-3); color: var(--color-text-muted); font-size: var(--text-micro); font-family: var(--font-family-mono); }
+.art-label { position: absolute; bottom: var(--space-3); left: var(--space-3); font-size: var(--text-micro); letter-spacing: var(--letter-spacing-label); color: var(--color-text-muted); }
+.topic-art svg { position: absolute; width: 100%; height: var(--topic-illustration-height); top: var(--space-3-5); left: 0; }
+/* As espessuras abaixo fazem parte do desenho SVG, não da escala de layout. */
+.chart-guide { stroke: var(--illustration-guide); stroke-width: 1; }
+.chart-candles { stroke: var(--illustration-candle); stroke-width: 1.2; }
+.candle-fill { fill: var(--illustration-candle); }
+.risk-ring { stroke: var(--illustration-risk-ring); stroke-width: 1; }
+.risk-ring.inner { stroke: var(--illustration-risk-ring-inner); stroke-dasharray: 2 5; }
+.risk-arc { stroke: var(--illustration-risk-arc); stroke-width: 3; stroke-linecap: round; }
+.risk-pointer { stroke: var(--illustration-risk-pointer); stroke-width: 1.5; }
+.risk-center { fill: var(--illustration-risk-pointer); }
+.routine-page { fill: var(--illustration-paper-back); stroke: var(--illustration-paper-border); }
+.routine-front { fill: var(--illustration-paper-front); stroke: var(--illustration-paper-outline); }
+.routine-line { stroke: var(--illustration-paper-line); stroke-width: 1.3; }
+.routine-check { stroke: var(--illustration-paper-check); stroke-width: 1.5; }
+.topic-caption { padding-top: var(--space-3); }
+.topic-caption h3 { font-size: var(--text-sm); font-weight: var(--font-weight-semibold); letter-spacing: var(--letter-spacing-heading); line-height: var(--line-height-compact); }
+.topic-caption p { font-size: var(--text-xs); color: var(--color-text-muted); line-height: var(--line-height-body); margin-top: var(--space-1); }
+
+/* Desktop compacto. */
+@media (max-width: 1050px) {
+  .topic-collection { --topic-art-height: 130px; --topic-illustration-height: 100px; }
+  .topic-grid { gap: var(--space-2); }
+}
+
+/* Página em uma coluna. */
+@media (max-width: 780px) {
+  .topic-collection { --topic-art-height: 143px; --topic-illustration-height: 111px; margin-top: var(--space-9); }
+  .topic-collection h2 { font-size: var(--text-lg); }
+}
+
+/* Celular estreito. */
+@media (max-width: 380px) {
+  .topic-collection { --topic-art-height: 125px; --topic-illustration-height: 90px; }
+  .topic-grid { gap: var(--space-1-5); }
+  .topic-art svg { top: var(--space-5); }
+  .art-label { letter-spacing: 0; left: var(--space-2); }
+  .topic-caption h3 { font-size: var(--text-xs); }
+}

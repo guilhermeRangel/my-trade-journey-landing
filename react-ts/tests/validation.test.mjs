@@ -53,6 +53,24 @@ test('e-mail aceita formatos comuns e rejeita endereços malformados', () => {
   }
 })
 
+test('e-mail respeita os limites de cada trecho do domínio e da extensão', () => {
+  const validEmails = [
+    `aluno@${'a'.repeat(63)}.com`,
+    `aluno@example.${'a'.repeat(63)}`,
+    'aluno@example.br',
+  ]
+  const invalidEmails = [
+    `aluno@${'a'.repeat(64)}.com`,
+    `aluno@example.${'a'.repeat(64)}`,
+    'aluno@example.b',
+    'aluno@example.12',
+    'aluno@example..com',
+    'aluno@example-.com',
+  ]
+  for (const email of validEmails) assert.equal(validateLead({ ...valid, email }).email, undefined, email)
+  for (const email of invalidEmails) assert.ok(validateLead({ ...valid, email }).email, email)
+})
+
 test('origem captura somente UTMs permitidas e rejeita valores não confiáveis', () => {
   assert.deepEqual(captureAttribution('?utm_source=youtube&utm_medium=video&utm_campaign=mentoria&utm_content=video-01&email=x@example.com'), {
     utm_source: 'youtube', utm_medium: 'video', utm_campaign: 'mentoria', utm_content: 'video-01',
@@ -72,7 +90,7 @@ test('payload usa e-mail como referência normalizada e registra consentimento, 
   assert.equal(payload.email, 'joao@example.com')
   assert.equal(payload.phone, '+5511999998888')
   assert.equal(payload.consent, true)
-  assert.equal(payload.consentVersion, 'contact-v1')
+  assert.equal(payload.consentVersion, 'contact-v2')
   assert.match(payload.consentText, /Aceito receber contato/)
   assert.equal(payload.utm_source, 'youtube')
   assert.ok(Date.parse(payload.registeredAt) >= before)

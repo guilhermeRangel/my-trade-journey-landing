@@ -1,0 +1,182 @@
+﻿.video-section {
+  --video-section-spacing: var(--space-9);
+  --video-heading-width: 640px;
+  --video-grid-columns: 1;
+  --video-grid-gap: var(--space-5);
+  --video-caption-padding: var(--space-4-5);
+
+  padding-block: var(--video-section-spacing);
+  border-top: var(--border-width) solid var(--color-border);
+}
+
+.video-section-header {
+  max-width: var(--video-heading-width);
+  margin: 0 auto var(--space-7);
+  text-align: center;
+}
+
+.video-section-header h2 {
+  font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+}
+
+.video-section-header p {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: var(--line-height-relaxed);
+}
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--video-grid-columns), minmax(0, 1fr));
+  gap: var(--video-grid-gap);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.video-card {
+  min-width: 0;
+  border: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-surface);
+  overflow: hidden;
+}
+
+.video-preview {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  aspect-ratio: var(--aspect-ratio-video);
+  border-bottom: var(--border-width) solid var(--color-border);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  background: var(--color-surface-raised);
+  overflow: hidden;
+}
+
+.video-player {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.video-play-button {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-4);
+  width: 100%;
+  padding: var(--space-5);
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--line-height-compact);
+  transition: background var(--duration-fast);
+}
+.video-play-button:hover { background: var(--color-surface-raised); }
+.video-play-button:focus-visible, .video-player:focus-visible { outline-offset: calc(-1 * var(--focus-offset)); }
+.video-play-icon {
+  width: var(--control-height);
+  height: var(--control-height);
+  padding: var(--space-3);
+  border: var(--border-width) solid var(--color-border-control);
+  border-radius: var(--radius-circle);
+}
+
+.presentation-section {
+  --presentation-video-max-width: 480px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: 'title' 'copy';
+  gap: var(--space-5) var(--space-12);
+  padding-block: var(--space-12);
+  border-top: var(--border-width) solid var(--color-border);
+}
+.presentation-section--with-video {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-areas: 'video title' 'video copy';
+}
+.presentation-heading {
+  grid-area: title;
+  align-self: end;
+  font-size: clamp(var(--text-2xl), 3vw, var(--text-3xl));
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-heading);
+  letter-spacing: var(--letter-spacing-heading);
+  text-align: center;
+}
+.presentation-media {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  grid-area: video;
+  min-width: 0;
+}
+.presentation-media::after {
+  content: '';
+  position: absolute;
+  inset-block: 0;
+  right: calc(-1 * var(--space-6));
+  border-right: var(--border-width) solid var(--color-border);
+}
+.presentation-media > * { width: 100%; max-width: var(--presentation-video-max-width); }
+.presentation-media .video-preview { border: var(--border-width) solid var(--color-border); border-radius: var(--radius-card); }
+.presentation-media video { object-fit: contain; }
+.presentation-video-placeholder {
+  display: grid;
+  place-items: center;
+  padding: var(--space-6);
+  color: var(--color-text-muted);
+  font-size: var(--text-md);
+  line-height: var(--line-height-body);
+  text-align: center;
+}
+.presentation-copy { grid-area: copy; align-self: start; text-align: center; }
+.presentation-copy p { max-width: 70ch; color: var(--color-text-muted); font-size: var(--text-md); line-height: var(--line-height-relaxed); }
+.presentation-playlist-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--control-height);
+  margin-top: var(--space-3);
+  color: var(--color-text-secondary);
+  font-size: var(--text-md);
+  line-height: var(--line-height-body);
+}
+.presentation-playlist-link:hover { color: var(--color-text); }
+
+@media (max-width: 780px) {
+  .presentation-section { padding-block: var(--space-8); }
+  .presentation-section--with-video { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'title' 'video' 'copy'; }
+  .presentation-media::after { display: none; }
+}
+
+.video-caption { padding: var(--video-caption-padding); overflow-wrap: anywhere; }
+.video-caption h3 { font-size: var(--text-base); font-weight: var(--font-weight-semibold); line-height: var(--line-height-compact); }
+.video-caption p { margin-top: var(--space-1-5); color: var(--color-text-muted); font-size: var(--text-sm); line-height: var(--line-height-body); }
+
+/* Tablet: duas colunas. CSS nativo mantém o breakpoint literal. */
+@media (min-width: 600px) {
+  .video-section { --video-grid-columns: 2; }
+}
+
+/* Desktop: três colunas, mantendo duas linhas para seis vídeos. */
+@media (min-width: 1050px) {
+  .video-section {
+    --video-grid-columns: 3;
+    --video-grid-gap: var(--space-6);
+    --video-section-spacing: var(--space-12);
+  }
+}

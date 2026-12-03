@@ -1,4 +1,5 @@
 import { pageContent } from './content.ts'
+import './topic-collection.css'
 
 export function TopicCollection() {
   const copy = pageContent.collection

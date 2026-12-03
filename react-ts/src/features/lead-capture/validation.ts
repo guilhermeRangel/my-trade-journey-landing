@@ -1,9 +1,14 @@
 import type { LeadField, LeadFormErrors, LeadFormValues } from './types.ts'
+import { LEAD_FIELD_LIMITS } from './constraints.ts'
+
+const BRAZIL_COUNTRY_CODE = '55'
+const NATIONAL_LANDLINE_LENGTH = 10
+const NATIONAL_MOBILE_LENGTH = 11
 
 export const leadFields = ['name', 'phone', 'email', 'consent'] as const
 
 export function sanitizeName(value: string): string {
-  return value.normalize('NFC').replace(/[^\p{L}\p{M} ]/gu, '').slice(0, 80)
+  return value.normalize('NFC').replace(/[^\p{L}\p{M} ]/gu, '').slice(0, LEAD_FIELD_LIMITS.nameMaxLength)
 }
 
 export function sanitizePhone(value: string): string {
@@ -11,36 +16,43 @@ export function sanitizePhone(value: string): string {
   return value.replace(/\D/g, '')
 }
 
-function nationalPhone(value: string): string {
+function getNationalPhoneNumber(value: string): string {
   const digits = value.replace(/\D/g, '')
-  return (digits.length === 12 || digits.length === 13) && digits.startsWith('55')
-    ? digits.slice(2)
+  const nationalLength = digits.length - BRAZIL_COUNTRY_CODE.length
+  const includesCountryCode = digits.startsWith(BRAZIL_COUNTRY_CODE)
+    && (nationalLength === NATIONAL_LANDLINE_LENGTH || nationalLength === NATIONAL_MOBILE_LENGTH)
+  return includesCountryCode
+    ? digits.slice(BRAZIL_COUNTRY_CODE.length)
     : digits
 }
 
 export function normalizePhone(value: string): string {
-  return `+55${nationalPhone(value)}`
+  return `+${BRAZIL_COUNTRY_CODE}${getNationalPhoneNumber(value)}`
 }
 
 function isValidPhone(value: string): boolean {
-  // Aceita telefone fixo ou celular brasileiro, com DDD e +55 opcional.
+  // DDD de 2 dígitos + fixo de 8 dígitos ou celular de 9 dígitos; +55 opcional.
   if (!/^[\d\s()+.-]+$/.test(value)) return false
-  const phone = nationalPhone(value)
+  const phone = getNationalPhoneNumber(value)
   return /^[1-9]{2}(?:[2-5]\d{7}|9\d{8})$/.test(phone)
 }
 
 function isValidEmail(value: string): boolean {
-  if (value.length > 254) return false
+  if (value.length > LEAD_FIELD_LIMITS.emailMaxLength) return false
   const parts = value.split('@')
   if (parts.length !== 2) return false
   const [local, domain] = parts
-  if (!local || !domain || local.length > 64) return false
+  if (!local || !domain || local.length > LEAD_FIELD_LIMITS.emailLocalPartMaxLength) return false
   if (!/^[a-zA-Z0-9.!#$%&'*+/=?^_`{|}~-]+$/.test(local)) return false
   if (local.startsWith('.') || local.endsWith('.') || local.includes('..')) return false
   const labels = domain.split('.')
+  const topLevelDomain = labels.at(-1) ?? ''
+  // Pelo menos um nome e uma extensão; cada trecho do domínio tem seu limite.
   return labels.length >= 2 && labels.every((label) =>
-    /^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?$/.test(label),
-  ) && /^[a-zA-Z]{2,63}$/.test(labels.at(-1) ?? '')
+    label.length <= LEAD_FIELD_LIMITS.emailDomainLabelMaxLength
+      && /^[a-zA-Z0-9](?:[a-zA-Z0-9-]*[a-zA-Z0-9])?$/.test(label),
+  ) && topLevelDomain.length >= LEAD_FIELD_LIMITS.emailTopLevelDomainMinLength
+    && /^[a-zA-Z]+$/.test(topLevelDomain)
 }
 
 export function validateField(field: LeadField, values: LeadFormValues): string | undefined {
@@ -49,8 +61,8 @@ export function validateField(field: LeadField, values: LeadFormValues): string 
       const name = values.name.trim().normalize('NFC')
       if (!name) return 'Informe seu nome.'
       if (!/^[\p{L}\p{M} ]+$/u.test(name)) return 'Use somente letras e espaços no nome.'
-      if (name.replace(/[^\p{L}]/gu, '').length < 2 || name.length > 80) {
-        return 'Use entre 2 e 80 caracteres no nome.'
+      if (name.replace(/[^\p{L}]/gu, '').length < LEAD_FIELD_LIMITS.nameMinLength || name.length > LEAD_FIELD_LIMITS.nameMaxLength) {
+        return `Use entre ${LEAD_FIELD_LIMITS.nameMinLength} e ${LEAD_FIELD_LIMITS.nameMaxLength} caracteres no nome.`
       }
       return undefined
     }
